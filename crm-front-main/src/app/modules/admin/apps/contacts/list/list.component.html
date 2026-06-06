@@ -1,0 +1,116 @@
+<div class="absolute inset-0 flex flex-col min-w-0 overflow-hidden">
+<div class="p-6 pb-0 md:p-10 md:pb-0 w-full bg-card dark:bg-transparent">
+    <button mat-button routerLink="/dashboards/analytics" class="text-blue-600 hover:text-blue-800 flex items-center">
+        <mat-icon [svgIcon]="'heroicons_outline:arrow-left'"></mat-icon>
+        
+    </button>
+</div>
+    <div class="flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between p-6 sm:py-8 sm:px-10 border-b bg-card dark:bg-transparent">
+        <div class="flex-1 min-w-0">
+            <div class="text-4xl font-extrabold tracking-tight leading-none text-gray-900">Gestion des Employés</div>
+            <div class="mt-1.5 text-lg text-secondary">Suivi des ressources humaines et informations contractuelles</div>
+        </div>
+        
+        <div class="flex shrink-0 items-center mt-6 sm:mt-0 sm:ml-4">
+            <button mat-flat-button [color]="'primary'" class="rounded-xl px-6" (click)="addRealEmployee()">
+                <mat-icon>add</mat-icon>
+                <span class="ml-2 font-semibold">Ajouter un Employé</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-auto overflow-y-auto bg-gray-50/50 p-6 sm:p-10">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="bg-card shadow-sm rounded-3xl overflow-hidden border">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100/50 border-b">
+                            <th class="p-5 font-bold text-gray-700 uppercase text-xs tracking-wider">Employé</th>
+                            <th class="p-5 font-bold text-gray-700 uppercase text-xs tracking-wider">Matricule / CNSS</th>
+                            <th class="p-5 font-bold text-gray-700 uppercase text-xs tracking-wider text-center">Poste</th>
+                            <th class="p-5 font-bold text-gray-700 uppercase text-xs tracking-wider text-center">Statut</th>
+                            <th class="p-5 font-bold text-gray-700 uppercase text-xs tracking-wider text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        @for (contact of (contacts$ | async); track contact.id) {
+                            <tr class="hover:bg-blue-50/30 transition-colors cursor-pointer" (click)="matDrawer.open(); selectedContact = contact">
+                                <td class="p-5">
+                                    <div class="flex items-center">
+                                        @if (contact.avatar) {
+                                            <img class="w-10 h-10 rounded-full object-cover" [src]="contact.avatar" alt="Avatar">
+                                        } @else {
+                                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                                                {{contact.name ? contact.name.charAt(0) : 'E'}}
+                                            </div>
+                                        }
+                                        <div class="ml-4">
+                                            <div class="font-bold text-gray-900 text-md hover:text-blue-600 transition-colors">
+                                                {{contact.name}}
+                                            </div>
+                                            <div class="text-secondary text-sm">{{contact.emails[0]?.email}}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-5">
+                                    <div class="font-mono text-sm text-blue-600 font-semibold">{{contact.matricule}}</div>
+                                    <div class="text-xs text-gray-400 font-medium">CNSS: {{contact.cnss}}</div>
+                                </td>
+                                <td class="p-5 font-medium text-gray-600 text-center">{{contact.title}}</td>
+                                <td class="p-5 text-center">
+                                    <span class="px-3 py-1 text-xs font-bold rounded-lg uppercase border"
+                                        [ngClass]="{
+                                            'bg-green-100 text-green-700 border-green-200': contact.status === 'Actif',
+                                            'bg-amber-100 text-amber-700 border-amber-200': contact.status === 'En Congé'
+                                        }">
+                                        {{contact.status || 'Actif'}}
+                                    </span>
+                                </td>
+                                
+                                <td class="p-5 text-right space-x-2" (click)="$event.stopPropagation()">
+                                    
+                                    <button mat-icon-button 
+                                            [routerLink]="['/apps/employees/edit', contact.id]"
+                                            class="text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-full transition-colors duration-150"
+                                            matTooltip="Modifier cet employé">
+                                        <mat-icon [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button 
+                                            color="warn" 
+                                            (click)="deleteRealEmployee(contact.id)"
+                                            class="text-red-600 hover:text-red-800 hover:bg-red-50 rounded-full transition-colors duration-150"
+                                            matTooltip="Supprimer cet employé">
+                                        <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                    </button>
+                                    
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<mat-drawer #matDrawer class="w-full sm:w-112 border-l" [mode]="drawerMode" [opened]="false" [position]="'right'">
+    <div class="p-6 bg-white h-full shadow-xl absolute inset-0 z-20">
+        <div class="flex justify-between items-center border-b pb-4 mb-4">
+            <h2 class="text-2xl font-bold text-gray-900">Détails de l'Employé</h2>
+            <button (click)="matDrawer.close()" class="p-2 bg-gray-100 rounded-full font-bold">X</button>
+        </div>
+        
+        @if (selectedContact) {
+            <div class="space-y-4">
+                <p class="text-lg"><strong>Nom complet:</strong> <span class="text-blue-600 font-semibold">{{selectedContact.name}}</span></p>
+                <p><strong>Email:</strong> {{selectedContact.emails[0]?.email}}</p>
+                <p><strong>Poste:</strong> {{selectedContact.title}}</p>
+                <p><strong>Matricule:</strong> <span class="font-mono bg-gray-100 px-2 py-0.5 rounded">{{selectedContact.matricule}}</span></p>
+                <p><strong>Statut:</strong> {{selectedContact.status}}</p>
+            </div>
+        } @else {
+            <p class="text-gray-500">Sélectionnez un employé pour voir ses détails.</p>
+        }
+    </div>
+</mat-drawer>

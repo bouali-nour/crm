@@ -1,0 +1,108 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <div class="flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between p-6 sm:py-8 sm:px-10 border-b bg-card dark:bg-transparent">
+        <div class="flex-1 min-w-0">
+            <div class="mb-4">
+                <button mat-button [routerLink]="['/dashboards/analytics']" class="text-blue-600 hover:text-blue-800 flex items-center">
+                    <mat-icon [svgIcon]="'heroicons_outline:arrow-left'"></mat-icon>
+                    <span class="ml-2 font-medium">Retour au Tableau de Bord</span>
+                </button>
+            </div>
+            <div class="text-4xl font-extrabold tracking-tight">Gestion des Clients (CRM)</div>
+            <div class="mt-1 text-lg text-secondary">Suivi des portefeuilles clients, entreprises et opportunités</div>
+        </div>
+        <div class="flex shrink-0 items-center mt-6 sm:mt-0 sm:ml-4">
+            <button mat-flat-button [color]="'primary'" (click)="isFormVisible = !isFormVisible">
+                <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                <span class="ml-2">Nouveau Client</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-auto p-6 sm:p-10">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="grid grid-cols-1 gap-8">
+                
+                @if (isFormVisible) {
+                    <div class="p-6 bg-card shadow rounded-2xl max-w-lg mx-auto border-t-4 border-primary w-full mb-4">
+                        <div class="text-xl font-bold mb-4">Saisir un nouveau Client CRM</div>
+                        <div class="flex flex-col gap-4">
+                            <mat-form-field>
+                                <mat-label>Nom du Contact </mat-label>
+                                <input matInput [(ngModel)]="newClient.companyName">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Addresse</mat-label>
+                                <input matInput [(ngModel)]="newClient.contactName">
+                            </mat-form-field>
+                            <div class="grid grid-cols-2 gap-4">
+                                <mat-form-field>
+                                    <mat-label>Email</mat-label>
+                                    <input matInput type="email" [(ngModel)]="newClient.email">
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>Téléphone</mat-label>
+                                    <input matInput [(ngModel)]="newClient.phone">
+                                </mat-form-field>
+                            </div>
+                            <mat-form-field>
+                                <mat-label>Statut Client</mat-label>
+                                <mat-select [(ngModel)]="newClient.status">
+                                    <mat-option value="PROSPECT">Prospect</mat-option>
+                                    <mat-option value="CLIENT_ACTIF">Client Actif</mat-option>
+                                    <mat-option value="ANCIEN">Ancien Client</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <button mat-flat-button color="primary" (click)="submitClient()">Enregistrer le Client</button>
+                        </div>
+                    </div>
+                }
+
+                <div class="bg-card shadow rounded-2xl overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="p-4 font-bold text-xs uppercase">Nom du Contact</th>
+                                <th class="p-4 font-bold text-xs uppercase">Addresse</th>
+                                <th class="p-4 font-bold text-xs uppercase">Email / Téléphone</th>
+                                <th class="p-4 font-bold text-xs uppercase text-center">Statut</th>
+                                <th class="p-4 font-bold text-xs uppercase text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (c of clients; track c.id) {
+                                <tr class="border-b hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-600">{{c.companyName}}</td>
+                                    <td class="p-4 text-secondary font-medium">{{c.contactName}}</td>
+                                    <td class="p-4 text-sm">
+                                        <div class="font-medium">{{c.email}}</div>
+                                        <div class="text-xs text-gray-400">{{c.phone}}</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase"
+                                              [ngClass]="{
+                                                  'bg-blue-100 text-blue-700': c.status === 'PROSPECT',
+                                                  'bg-green-100 text-green-700': c.status === 'CLIENT_ACTIF',
+                                                  'bg-gray-100 text-gray-700': c.status === 'ANCIEN'
+                                              }">
+                                            {{c.status === 'PROSPECT' ? 'Prospect' : (c.status === 'CLIENT_ACTIF' ? 'Client Actif' : 'Ancien')}}
+                                        </span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button mat-flat-button color="warn" class="min-w-0 px-3" (click)="removeClient(c.id)">
+                                            <mat-icon class="icon-size-4" [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                        </button>
+                                    </td>
+                                </tr>
+                            } @empty {
+                                <tr>
+                                    <td colspan="5" class="p-8 text-center text-secondary">Aucun client trouvé dans le système CRM.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="flex h-full w-full flex-col items-center justify-center">
+    <div class="w-full max-w-3xl">
+        <div class="prose prose-sm mx-auto max-w-none">
+            <!-- El Logo mta3 el application mte3ek -->
+            <img class="w-20" src="images/logo/logo.svg" alt="Logo image" />
+            
+            <h1>Application de Gestion RH & CRM</h1>
+            <p>
+                Bienvenue sur la plateforme centrale de digitalisation et d'automatisation 
+                des processus des Ressources Humaines et de la Relation Client.
+            </p>
+            <p>
+                Cette solution intégrée permet de centraliser le suivi des employés, la gestion 
+                des flux de travail (workflows de congés, paie) et le pilotage du portefeuille CRM 
+                dans un environnement unique, sécurisé et performant.
+            </p>
+        </div>
+        <div>
+            <!-- El Button li bch y-hiz_zek direct lel Dashboard mte3ek -->
+            <a
+                class="mt-8"
+                mat-flat-button
+                [color]="'primary'"
+                [routerLink]="'/dashboards/project'"
+            >
+                <span>Accéder au Tableau de Bord</span>
+                <mat-icon
+                    class="ml-2 icon-size-5"
+                    [svgIcon]="'heroicons_mini:arrow-long-right'"
+                ></mat-icon>
+            </a>
+        </div>
+    </div>
+</div>

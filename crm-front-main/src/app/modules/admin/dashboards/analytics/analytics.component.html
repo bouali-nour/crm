@@ -1,0 +1,96 @@
+<div class="flex flex-col flex-auto p-6 md:p-10 w-full overflow-hidden">
+    
+    <div class="flex flex-col sm:flex-row items-start justify-between w-full">
+        <div>
+            <div class="text-3xl font-bold tracking-tight leading-8">Tableau de Bord CRM</div>
+            <div class="font-medium tracking-tight text-secondary">Statistiques RH & Financières</div>
+        </div>
+        <div class="mt-4 sm:mt-0">
+            <button mat-flat-button [color]="'primary'" (click)="exportDashboardReport()">
+                <mat-icon [svgIcon]="'heroicons_outline:arrow-up-tray'"></mat-icon>
+                <span class="ml-2">Exporter Rapports</span>
+            </button>
+        </div>
+    </div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mt-8">
+    
+    <div [routerLink]="['/apps/employees']" class="cursor-pointer hover:bg-gray-50 transition-colors flex flex-col p-6 bg-card shadow rounded-2xl border-t-4 border-blue-500">
+        <div class="flex items-center justify-between">
+            <div class="text-lg font-semibold text-blue-600">Total Employés</div>
+            <mat-icon class="text-blue-500" [svgIcon]="'heroicons_outline:users'"></mat-icon>
+        </div>
+        <div class="text-4xl font-bold mt-2">{{ data.employeesCount }}</div>
+        <div class="text-secondary text-sm font-medium uppercase tracking-wider mt-1">Actifs</div>
+    </div>
+    <!-- Card Total Clients CRM -->
+<div [routerLink]="['/crm/clients']" class="flex flex-col flex-auto p-6 bg-card shadow rounded-2xl overflow-hidden cursor-pointer hover:shadow-md transition-shadow  border-t-4 border-red-500">
+    <div class="flex items-start justify-between">
+        <div class="flex flex-col">
+            <div class="mr-16 text-lg font-medium tracking-tight text-secondary leading-6 truncate">Total Clients</div>
+            <div class="mt-2 text-7xl font-extrabold tracking-tight leading-none">
+                {{ data.totalClients }}
+            </div>
+  
+        </div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500 dark:text-blue-100">
+            <!-- Guedet-lek icon mta3 brief/users matching m3a el style -->
+            <mat-icon [svgIcon]="'heroicons_outline:briefcase'"></mat-icon>
+        </div>
+    </div>
+    <div class="mt-4 text-xs font-bold uppercase tracking-wide text-secondary">
+        Portefeuille CRM Actif
+    </div>
+</div>
+
+    <div [routerLink]="['/apps/leaves']" class="cursor-pointer hover:bg-gray-50 transition-colors flex flex-col p-6 bg-card shadow rounded-2xl border-t-4 border-amber-500">
+        <div class="flex items-center justify-between">
+            <div class="text-lg font-semibold text-amber-600">Congés en attente</div>
+            <mat-icon class="text-amber-500" [svgIcon]="'heroicons_outline:calendar'"></mat-icon>
+        </div>
+        <div class="text-4xl font-bold mt-2">{{ data.pendingLeaves }}</div>
+        <div class="text-secondary text-sm font-medium uppercase tracking-wider mt-1">A Valider</div>
+    </div>
+
+    <div [routerLink]="['/apps/payroll']" class="cursor-pointer hover:bg-gray-50 transition-colors flex flex-col p-6 bg-card shadow rounded-2xl border-t-4 border-green-500">
+        <div class="flex items-center justify-between">
+            <div class="text-lg font-semibold text-green-600">Masse Salariale</div>
+            <mat-icon class="text-green-500" [svgIcon]="'heroicons_outline:banknotes'"></mat-icon>
+        </div>
+        <div class="text-4xl font-bold mt-2">{{ data.payrollTotal | number }} DT</div>
+        <div class="text-secondary text-sm font-medium uppercase tracking-wider mt-1">Ce mois-ci</div>
+    </div>
+    
+</div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full mt-8">
+        
+        <div class="flex flex-col p-6 bg-card shadow rounded-2xl h-100">
+            <div class="text-xl font-bold mb-4">Évolution Financière</div>
+            <apx-chart class="flex-auto h-full"
+                [chart]="chartFinancial.chart"
+                [colors]="chartFinancial.colors"
+                [series]="chartFinancial.series"
+                [stroke]="chartFinancial.stroke"
+                [xaxis]="chartFinancial.xaxis"
+                [yaxis]="chartFinancial.yaxis"
+                [fill]="chartFinancial.fill"
+                [grid]="chartFinancial.grid"
+                [dataLabels]="chartFinancial.dataLabels">
+            </apx-chart>
+        </div>
+
+        <div class="flex flex-col p-6 bg-card shadow rounded-2xl h-100">
+            <div class="text-xl font-bold mb-4">Répartition par Poste</div>
+            <apx-chart class="flex-auto h-full"
+                [chart]="chartDistribution.chart"
+                [series]="chartDistribution.series"
+                [labels]="chartDistribution.labels"
+                [colors]="chartDistribution.colors"
+                [legend]="chartDistribution.legend"
+                [dataLabels]="chartDistribution.dataLabels">
+            </apx-chart>
+        </div>
+        
+    </div>
+</div>

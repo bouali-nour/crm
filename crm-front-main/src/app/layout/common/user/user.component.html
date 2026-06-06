@@ -1,0 +1,42 @@
+<button mat-button [matMenuTriggerFor]="userMenu">
+    <div class="hidden md:flex flex-col items-end text-right mr-3">
+        <span class="text-sm font-semibold text-gray-700">
+            {{user?.name || 'Admin CRM'}}
+        </span>
+        <span class="text-xs text-secondary font-medium">
+            Administrateur
+        </span>
+    </div>
+    <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shadow-md">
+        {{ (user?.name || 'A')[0] | uppercase }}
+    </div>
+</button>
+
+<mat-menu #userMenu="matMenu" [xPosition]="'before'">
+    <div class="flex flex-col items-start p-4 pt-3 pb-2 border-b w-64">
+        <div class="font-semibold text-gray-900">{{user?.name || 'Admin CRM'}}</div>
+        <div class="text-xs text-secondary mt-0.5">{{user?.email || 'admin@crm-pfe.tn'}}</div>
+    </div>
+
+    <button mat-menu-item (click)="showProfilAlert()">
+        <mat-icon [svgIcon]="'heroicons_outline:user'"></mat-icon>
+        <span class="ml-2">Mon Profil</span>
+    </button>
+
+    <button mat-menu-item (click)="showSettingsAlert()">
+        <mat-icon [svgIcon]="'heroicons_outline:cog-6-tooth'"></mat-icon>
+        <span class="ml-2">Paramètres</span>
+    </button>
+
+    <button mat-menu-item (click)="showStatusAlert()">
+        <mat-icon [svgIcon]="'heroicons_outline:chat-bubble-left-right'"></mat-icon>
+        <span class="ml-2">Status (En Ligne)</span>
+    </button>
+
+    <mat-divider class="my-2"></mat-divider>
+
+    <button mat-menu-item (click)="signOut()">
+        <mat-icon [svgIcon]="'heroicons_outline:arrow-right-on-rectangle'"></mat-icon>
+        <span class="ml-2">Sign out</span>
+    </button>
+</mat-menu>

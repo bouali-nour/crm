@@ -1,0 +1,14 @@
+<button mat-icon-button [matMenuTriggerFor]="langsMenu">
+    <mat-icon [svgIcon]="'heroicons_solid:globe-alt'" class="text-gray-600"></mat-icon>
+</button>
+
+<mat-menu #langsMenu="matMenu" [xPosition]="'before'">
+    <button mat-menu-item *ngFor="let lang of availableLangs; trackBy: trackByFn" (click)="setActiveLang(lang.id)">
+        <div class="flex items-center">
+            <span class="text-xl mr-3" *ngIf="lang.id === 'en'">🇺🇸</span>
+            <span class="text-xl mr-3" *ngIf="lang.id === 'fr'">🇫🇷</span>
+            <span class="text-xl mr-3" *ngIf="lang.id === 'ar'">🇹🇳</span>
+            <span class="font-medium">{{lang.label}}</span>
+        </div>
+    </button>
+</mat-menu>

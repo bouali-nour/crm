@@ -1,0 +1,75 @@
+<div class="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0 min-h-full bg-card dark:bg-transparent">
+    
+    <div class="relative hidden md:flex flex-col flex-auto items-center justify-center w-1/2 h-full p-16 lg:px-28 overflow-hidden bg-gradient-to-tr from-indigo-900 to-slate-900 dark:from-slate-950 dark:to-slate-900">
+        <svg class="absolute inset-0 pointer-events-none" viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2001/XMLSchema-instance">
+            <g class="text-indigo-500 opacity-15" fill="none" stroke="currentColor" stroke-width="100">
+                <circle r="234" cx="196" cy="23"></circle>
+                <circle r="234" cx="790" cy="491"></circle>
+            </g>
+        </svg>
+        
+        <div class="relative z-10 w-full max-w-2xl text-center flex flex-col items-center justify-center">
+            <div class="p-4 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 mb-6 backdrop-blur-sm">
+                <mat-icon class="icon-size-12 text-indigo-400" [svgIcon]="'heroicons_outline:squares-plus'"></mat-icon>
+            </div>
+            <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                CRM Enterprise Platform
+            </h1>
+            <p class="mt-4 text-lg tracking-tight text-indigo-200/70 max-w-md mx-auto font-medium">
+                Solution sécurisée de gestion de la relation client b-les rôles professionnels avancés.
+            </p>
+        </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-center w-full md:w-1/2 h-full p-8 sm:p-12 md:p-16 px-4 sm:px-16 md:px-20 lg:px-28 bg-card dark:bg-slate-900">
+        <div class="w-full max-w-md">
+            
+            <div class="flex flex-col mb-8">
+                <h2 class="text-3xl font-black tracking-tight leading-tight text-slate-800 dark:text-white">Connexion</h2>
+                <div class="flex items-baseline mt-2 text-sm font-semibold">
+                    <span class="text-slate-500 dark:text-slate-400">Vous n'avez pas de compte ?</span>
+                    <a class="ml-1 text-indigo-600 dark:text-indigo-400 hover:underline transition-all" [routerLink]="['/sign-up']">S'inscrire</a>
+                </div>
+            </div>
+
+            @if (showAlert) {
+                <fuse-alert class="mt-6 border border-red-200 bg-red-50 text-red-700 p-4 rounded-xl shadow-sm" [type]="alert.type" [dismissible]="false">
+                    <span class="font-bold">{{alert.message}}</span>
+                </fuse-alert>
+            }
+
+            <form class="mt-8 space-y-4" [formGroup]="signInForm" (ngSubmit)="signIn()">
+                
+                <div class="flex flex-col">
+                    <mat-form-field class="w-full" appearance="outline">
+                        <mat-label>Adresse email</mat-label>
+                        <mat-icon matPrefix class="text-slate-400 mr-2" [svgIcon]="'heroicons_outline:envelope'"></mat-icon>
+                        <input id="username" matInput [formControlName]="'username'" placeholder="exemple@crm.com" />
+                    </mat-form-field>
+                </div>
+
+                <div class="flex flex-col">
+                    <mat-form-field class="w-full" appearance="outline">
+                        <mat-label>Mot de passe</mat-label>
+                        <mat-icon matPrefix class="text-slate-400 mr-2" [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+                        <input type="password" matInput [formControlName]="'password'" #passwordField />
+                        <button mat-icon-button type="button" (click)="passwordField.type = passwordField.type === 'password' ? 'text' : 'password'" matSuffix>
+                            <mat-icon class="text-slate-400" [svgIcon]="passwordField.type === 'password' ? 'heroicons_mini:eye' : 'heroicons_mini:eye-slash'"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+
+                <div class="flex flex-row items-center justify-between mt-2 text-sm font-semibold">
+                    <mat-checkbox [color]="'primary'">Se souvenir de moi</mat-checkbox>
+                    <a class="text-indigo-600 dark:text-indigo-400 hover:underline" [routerLink]="['/forgot-password']">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <button class="w-full mt-6 h-12 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-base shadow-lg shadow-indigo-600/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0" mat-flat-button type="submit" [disabled]="signInForm.invalid">
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

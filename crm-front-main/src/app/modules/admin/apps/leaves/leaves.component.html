@@ -1,0 +1,100 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between p-6 sm:py-8 sm:px-10 border-b bg-card dark:bg-transparent">
+        <div class="flex-1 min-w-0">
+            <div class="mb-4">
+                <button mat-button [routerLink]="['/dashboards/analytics']" class="text-blue-600 hover:text-blue-800 flex items-center">
+                    <mat-icon [svgIcon]="'heroicons_outline:arrow-left'"></mat-icon>
+                    <span class="ml-2 font-medium">Retour au Tableau de Bord</span>
+                </button>
+            </div>
+            <div class="text-4xl font-extrabold tracking-tight">Gestion des Congés</div>
+            <div class="mt-1 text-lg text-secondary">Suivi et validation des demandes d'absence</div>
+        </div>
+        <div class="flex shrink-0 items-center mt-6 sm:mt-0 sm:ml-4">
+            <button mat-flat-button [color]="'primary'" (click)="isFormVisible = !isFormVisible">
+                <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                <span class="ml-2">Nouvelle Demande</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-auto p-6 sm:p-10">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="grid grid-cols-1 gap-8">
+                
+                <!-- Formulaire d'ajout (Affiche si isFormVisible true) -->
+                @if (isFormVisible) {
+                    <div class="p-6 bg-card shadow rounded-2xl max-w-lg mx-auto border-t-4 border-primary w-full mb-4">
+                        <div class="text-xl font-bold mb-4">Saisir une demande</div>
+                        <div class="flex flex-col gap-4">
+                            <mat-form-field>
+                                <mat-label>Nom de l'employé</mat-label>
+                                <input matInput [(ngModel)]="newLeave.name">
+                            </mat-form-field>
+                            <div class="grid grid-cols-2 gap-4">
+                                <mat-form-field>
+                                    <mat-label>Date début</mat-label>
+                                    <input matInput type="date" [(ngModel)]="newLeave.debut">
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>Date fin</mat-label>
+                                    <input matInput type="date" [(ngModel)]="newLeave.fin">
+                                </mat-form-field>
+                            </div>
+                            <button mat-flat-button color="primary" (click)="submitRequest()">Envoyer la demande</button>
+                        </div>
+                    </div>
+                }
+
+                <!-- Table -->
+                <div class="bg-card shadow rounded-2xl overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="p-4 font-bold text-xs uppercase">Employé</th>
+                                <th class="p-4 font-bold text-xs uppercase">Type</th>
+                                <th class="p-4 font-bold text-xs uppercase">Dates (Début - Fin)</th>
+                                <th class="p-4 font-bold text-xs uppercase">Durée</th>
+                                <th class="p-4 font-bold text-xs uppercase text-center">Statut</th>
+                                <th class="p-4 font-bold text-xs uppercase text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (d of demandes; track d.id) {
+                                <tr class="border-b hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-600">{{d.name}}</td>
+                                    <td class="p-4 text-secondary">{{d.type}}</td>
+                                    <td class="p-4 text-sm">{{d.debut}} → {{d.fin}}</td>
+                                    <td class="p-4">{{d.duree}} jrs</td>
+                                    <td class="p-4 text-center">
+                                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase"
+                                              [ngClass]="{
+                                                  'bg-amber-100 text-amber-700': d.status === 'En attente',
+                                                  'bg-green-100 text-green-700': d.status === 'Validé',
+                                                  'bg-red-100 text-red-700': d.status === 'Refusé'
+                                              }">
+                                            {{d.status}}
+                                        </span>
+                                    </td>
+                                    <td class="p-4 text-right space-x-2">
+                                        @if (d.status === 'En attente') {
+                                            <button mat-flat-button color="primary" class="min-w-0 px-3" (click)="updateStatus(d.id, 'Validé')">
+                                                <mat-icon class="icon-size-4" [svgIcon]="'heroicons_outline:check'"></mat-icon>
+                                            </button>
+                                            <button mat-flat-button color="warn" class="min-w-0 px-3" (click)="updateStatus(d.id, 'Refusé')">
+                                                <mat-icon class="icon-size-4" [svgIcon]="'heroicons_outline:x-mark'"></mat-icon>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

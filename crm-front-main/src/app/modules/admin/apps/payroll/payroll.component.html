@@ -1,0 +1,48 @@
+<div class="flex flex-col flex-auto p-6 md:p-10 w-full overflow-hidden">
+    <div class="flex flex-col sm:flex-row items-start justify-between w-full border-b pb-8">
+        <div class="p-6 pb-0 md:p-10 md:pb-0 w-full">
+            <button mat-button routerLink="/dashboards/analytics" class="text-blue-600 hover:text-blue-800 flex items-center">
+                <mat-icon [svgIcon]="'heroicons_outline:arrow-left'"></mat-icon>
+                <span class="ml-2 font-medium">Retour au Tableau de Bord</span>
+            </button>
+        </div>
+        <div>
+            <div class="text-3xl font-bold tracking-tight">Gestion de la Paie</div>
+            <div class="font-medium text-secondary">Calcul des salaires et Bulletins de paie</div>
+        </div>
+    </div>
+
+    <div class="fuse-card mt-8 overflow-x-auto bg-card shadow rounded-2xl">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-gray-50 border-b">
+                    <th class="p-4 font-semibold">Employé</th>
+                    <th class="p-4 font-semibold text-center">Mois</th>
+                    <th class="p-4 font-semibold text-center">Net à Payer</th>
+                    <th class="p-4 font-semibold text-center">Statut</th>
+                    <th class="p-4 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of payrolls" class="border-b hover:bg-gray-50">
+                    <td class="p-4 font-medium">{{p.employeeName}}</td>
+                    <td class="p-4 text-center text-gray-500">{{p.month}}</td>
+                    <td class="p-4 text-center font-extrabold text-blue-700">
+                        {{p.netSalary | number}} DT
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="px-2 py-1 text-xs font-bold rounded bg-green-100 text-green-800">
+                            {{p.status}}
+                        </span>
+                    </td>
+                    <td class="p-4 text-right">
+                        <button mat-icon-button color="primary" (click)="generatePDF(p)">
+                            <mat-icon [svgIcon]="'heroicons_outline:document-arrow-down'"></mat-icon>
+                        </button>
+                    </td>
+                </tr>
+             
+              </tbody>
+        </table>
+    </div>
+</div>
